@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ArrowRight, Mail, Send } from "lucide-react";
+import { Mail, Send } from "lucide-react";
 import { isValidEmail } from "@/lib/utils";
 export function Newsletter() {
   const [email, setEmail] = useState("");

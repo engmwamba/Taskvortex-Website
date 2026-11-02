@@ -1,4 +1,4 @@
-import { AudioLines, BadgeCheck, ClipboardCheck, FileCheck2, FileSpreadsheet, Headphones, IdCard, Layers, MailCheck, PenLine, SearchCheck, ShieldCheck, UploadCloud, UserRoundPlus, WalletCards, Zap } from "lucide-react";
+import { AudioLines, BadgeCheck, ClipboardCheck, FileCheck2, FileSpreadsheet, Headphones, IdCard, Layers, MailCheck, SearchCheck, ShieldCheck, UploadCloud, UserRoundPlus, WalletCards, Zap } from "lucide-react";
 
 export const workCategories = [
   { id: "transcription", number: "01", title: "Transcription Writing", slug: "transcription-writing", description: "Convert audio and video recordings into accurate written transcripts.", extended: "Work with clear instructions, accurately capture spoken content, and submit a polished transcript for review.", image: "/images/transcription.webp", icon: Headphones },
