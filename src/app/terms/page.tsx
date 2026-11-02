@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageHero } from "@/components/ui/PageHero";
+export const metadata: Metadata = { title: "Terms & Conditions" };
+export default function TermsPage() { return <><PageHero label="IMPORTANT INFORMATION" title="Terms and conditions" description="Demonstration terms explaining the current limits of the prototype. A launch-ready contract must be approved by the platform operator."/><section className="section bg-deep"><div className="shell max-w-[900px]"><div className="card-panel space-y-8 p-7 sm:p-12"><p className="rounded-xl border border-cyan/25 bg-cyan/5 p-4 text-[13px] leading-7 text-cyan">This site is a functional front-end prototype. No accounts, paid assignments, membership purchases, payouts or subscriptions are available.</p>{[
+  ["1. Purpose", "This website is a design and functionality demonstration, not an operational employment service, job board, financial service or binding offer of paid work."],
+  ["2. Accounts", "Registration and login forms check input validity locally only. Submitting these forms will not create an account, verify your identity or provide access to an operational dashboard."],
+  ["3. Membership plans", "Prices, entitlements, categories and usage statistics are explicitly marked sample data. They do not constitute offers, paid subscriptions or guarantees of access to work."],
+  ["4. Assignments, earnings and withdrawal", "No real assignments or payments are processed. Descriptions of assignment review, quality assurance and earnings represent proposed workflows only. No income or opportunity is guaranteed."],
+  ["5. Content", "Announcements and illustrations are demonstration content. Future platform usage rules, ownership and intellectual-property terms must be published before the service becomes operational."],
+  ["6. Future changes", "Before the platform launches, the operator must replace this example with a complete legal agreement covering eligibility, actual fees, refunds, disputes, payments, account security and governing jurisdiction."],
+].map(([title,body])=><section key={title}><h2 className="text-xl font-bold">{title}</h2><p className="mt-3 text-[14px] leading-8 text-quiet">{body}</p></section>)}<p className="text-[13px] text-quiet">See the <Link href="/privacy" className="text-cyan underline">privacy notice</Link> for information about the demo forms.</p></div></div></section></>; }

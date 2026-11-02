@@ -1,0 +1,11 @@
+"use client";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ChevronDown, HelpCircle } from "lucide-react";
+import { faqs } from "@/data/content";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+export function Faq({ standalone = false }: { standalone?: boolean }) {
+  const [opened, setOpened] = useState<number | null>(0);
+  const reducedMotion = useReducedMotion();
+  return <section id="faq" className={`section scroll-mt-20 ${standalone ? "bg-base" : "bg-[#0b1435]"}`}><div className="shell grid items-start gap-9 lg:grid-cols-[.82fr_1.18fr] lg:gap-20"><div className="lg:sticky lg:top-28"><SectionHeading label="QUESTIONS & ANSWERS" title="Explore your questions." description="Everything you need to know about getting started, developing your skills and the platform's planned capabilities."/><div className="flex items-center gap-3 rounded-2xl border border-cyan/20 bg-cyan/[.07] px-4 py-4 text-[13px] leading-6 text-quiet"><HelpCircle className="shrink-0 text-cyan" size={22}/> Looking for something else? Visit our contact page for more information.</div></div><div className="space-y-3">{faqs.map(({ question, answer }, i) => <div key={question} className={`overflow-hidden rounded-[16px] border transition-colors ${opened===i ? "border-cyan/50 bg-[#172954]" : "border-white/10 bg-[#111d40] hover:border-white/25"}`}><h3><button type="button" onClick={() => setOpened(opened===i?null:i)} aria-expanded={opened===i} aria-controls={`faq-panel-${i}`} className="flex min-h-[75px] w-full items-center justify-between gap-6 px-5 py-4 text-left text-[14px] font-bold text-white sm:px-6"><span>{question}</span><ChevronDown size={19} className={`shrink-0 text-cyan transition-transform ${opened===i ? "rotate-180" : ""}`}/></button></h3><AnimatePresence initial={false}>{opened===i && <motion.div id={`faq-panel-${i}`} key="content" initial={reducedMotion ? false : {height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={reducedMotion ? undefined : {height:0,opacity:0}} transition={{duration:.22}}><p className="px-5 pb-6 text-[13px] leading-[1.9] text-quiet sm:px-6">{answer}</p></motion.div>}</AnimatePresence></div>)}</div></div></section>;
+}

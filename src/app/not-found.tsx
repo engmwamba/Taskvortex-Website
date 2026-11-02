@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { ArrowLeft, Compass } from "lucide-react";
+export default function NotFound() { return <section className="shell flex min-h-[65vh] flex-col items-center justify-center py-20 text-center"><Compass size={55} className="text-cyan"/><span className="mt-6 text-[90px] font-black leading-none tracking-tighter text-cyan">404</span><h1 className="mt-4 text-3xl font-bold">Page not found</h1><p className="mt-3 max-w-md text-quiet">This page may have moved or the address may be incorrect.</p><Link className="btn-primary mt-8" href="/"><ArrowLeft size={16}/> Back Home</Link></section>; }
